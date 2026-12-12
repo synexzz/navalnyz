@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Проверка безопасности...</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+  body, html { width: 100%; height: 100%; overflow: hidden; background: #111; color: #fff; }
+  #bait {
+    width: 100vw; height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; cursor: pointer; text-align: center; padding: 20px;
+  }
+  #bait button {
+    margin-top: 20px; padding: 14px 32px; font-size: 18px; border: none;
+    border-radius: 6px; background: #2ea44f; color: #fff; cursor: pointer;
+  }
+  #scare {
+    display: none; width: 100vw; height: 100vh; object-fit: cover;
+    animation: invertFlash 1s steps(1) infinite;
+  }
+  @keyframes invertFlash {
+    0%, 49.9% { filter: invert(0); }
+    50%, 100% { filter: invert(1); }
+  }
+</style>
+</head>
+<body>
+  <div id="bait">
+    <h2>Подтвердите, что вы не робот</h2>
+    <button>Продолжить</button>
+  </div>
+  <img id="scare" src="scare.jpg" alt="">
+  <audio id="snd" src="scream2.mp3" loop></audio>
+  <script>
+    const bait = document.getElementById("bait");
+    const scare = document.getElementById("scare");
+    const snd = document.getElementById("snd");
+    const launch = () => {
+      bait.style.display = "none";
+      scare.style.display = "block";
+      snd.volume = 1.0;
+      snd.play();
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    };
+    bait.addEventListener("click", launch);
+    document.addEventListener("keydown", launch);
+  </script>
+</body>
+</html>
